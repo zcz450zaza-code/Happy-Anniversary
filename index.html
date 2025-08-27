@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Anniversary 💘</title>
+  <meta name="description" content="Anniversary surprise page — one file, offline-ready" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;800&family=Sriracha&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #07080c;
+      --bg-soft:#0e1017;
+      --primary:#ff6aa2;
+      --accent:#ffd166;
+      --text:#f3f5ff;
+      --muted:#b7bfd6;
+      --card:#0b0d13cc;
+      --glass: rgba(255,255,255,.06);
+      --blur: blur(10px);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0; font-family: 'Kanit', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(1200px 800px at 80% -10%, #1a1940 0%, #0a0b17 40%, var(--bg) 100%);
+      color:var(--text); overflow-x:hidden; letter-spacing:.2px;
+    }
+    a{color:var(--accent)}
+    .container{width:min(1100px, 92%); margin-inline:auto}
+    /* === Starry sky === */
+    #sky{position:fixed; inset:0; z-index:-2; background:transparent}
+    .shooting-star{position:absolute; width:2px; height:2px; background:linear-gradient(90deg, #fff, rgba(255,255,255,0)); border-radius:50%; filter:drop-shadow(0 0 6px #fff)}
+    .twinkle{position:absolute; width:2px; height:2px; background:#fff; opacity:.5; border-radius:50%; animation: twinkle 2.2s infinite ease-in-out}
+    @keyframes twinkle { 0%,100%{opacity:.2} 50%{opacity:1}}
+    @keyframes fall { from { transform: translate3d(var(--x), var(--y),0) rotate(45deg); opacity:1 }
+                      to { transform: translate3d(calc(var(--x) + 400px), calc(var(--y) + 220px),0) rotate(45deg); opacity:0 } }
+
+    /* === Nav === */
+    .topbar{position:fixed; top:14px; left:50%; transform:translateX(-50%); z-index:50}
+    .pill{backdrop-filter: blur(12px); background:var(--glass); border:1px solid rgba(255,255,255,.08); box-shadow: var(--shadow);
+      display:flex; gap:6px; align-items:center; padding:8px; border-radius:999px}
+    .pill a{padding:8px 14px; border-radius:999px; color:var(--text); text-decoration:none; font-size:14px; opacity:.9}
+    .pill a:hover{background:rgba(255,255,255,.07)}
+    .brand{font-weight:800; padding:8px 14px; background:linear-gradient(45deg, var(--primary), #9b7dff); -webkit-background-clip:text; color:transparent}
+
+    /* === Hero === */
+    .hero{min-height:100svh; display:grid; place-items:center; position:relative; text-align:center; padding:120px 0 80px}
+    .hero-card{background:var(--glass); border:1px solid rgba(255,255,255,.08); border-radius: clamp(16px, 3vw, 28px); padding: clamp(18px, 3.2vw, 36px);
+      box-shadow: var(--shadow); backdrop-filter:blur(14px)}
+    .title{font-size: clamp(34px, 5.5vw, 64px); line-height:1.06; margin:0; font-weight:800}
+    .script{font-family:'Sriracha', cursive; font-size: clamp(22px, 3.2vw, 30px); color:var(--accent)}
+    .countdown{display:flex; justify-content:center; gap:12px; margin-top:18px}
+    .cd{background: #ffffff10; border:1px solid #ffffff18; padding:10px 14px; border-radius:12px; min-width:72px}
+    .cd b{display:block; font-size:22px}
+    .cta{margin-top:22px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+    .btn{background:linear-gradient(45deg, #ff6aa2, #9b7dff); border:none; color:#fff; padding:12px 18px; border-radius:14px; font-weight:700; cursor:pointer; box-shadow: var(--shadow)}
+    .btn.alt{background:#ffffff10; color:var(--text); border:1px solid #ffffff22}
+
+    /* === Section === */
+    section{padding:80px 0}
+    h2{font-size:clamp(26px, 3.6vw, 40px); margin:0 0 14px}
+    p.lead{color:var(--muted); margin-top:0}
+
+    /* === Gallery === */
+    .grid{display:grid; grid-template-columns: repeat(12, 1fr); gap:14px}
+    .card{grid-column: span 4; background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); overflow:hidden; box-shadow: var(--shadow)}
+    .card img{width:100%; height:260px; object-fit:cover; display:block}
+    .card .cap{padding:12px 14px; color:var(--muted)}
+    @media (max-width:900px){ .card{grid-column: span 6} }
+    @media (max-width:640px){ .card{grid-column: span 12} .card img{height:220px}}
+
+    /* === Timeline === */
+    .timeline{position:relative; margin:30px 0 0;}
+    .timeline::before{content:""; position:absolute; left:calc(50% - 2px); width:4px; height:100%; background:linear-gradient(var(--primary), #9b7dff); opacity:.6}
+    .t-item{display:grid; grid-template-columns: 1fr 1fr; align-items:center; gap:30px; margin:40px 0}
+    .t-card{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:18px}
+    .t-date{font-weight:700; color:var(--accent)}
+    .t-img{border-radius:14px; width:100%; height:260px; object-fit:cover}
+    @media (max-width:900px){ .timeline::before{left:0; height:0}
+      .t-item{grid-template-columns:1fr}
+    }
+
+    /* === Letter Modal === */
+    .modal{position:fixed; inset:0; display:none; place-items:center; background:rgba(0,0,0,.55); z-index:100}
+    .modal.open{display:grid}
+    .modal .paper{width:min(820px,92%); background:linear-gradient(180deg, #0f1220, #0b0e19); border:1px solid rgba(255,255,255,.08);
+      border-radius:20px; padding:28px; box-shadow: var(--shadow)}
+    .paper h3{margin:0 0 8px; font-size:30px}
+    .paper p{line-height:1.7; color:#e9ecff}
+    .modal .close{position:absolute; top:18px; right:18px; background:#ffffff10; border:1px solid #ffffff22; color:#fff; padding:8px 12px; border-radius:10px; cursor:pointer}
+
+    /* === Footer === */
+    footer{padding:30px 0 60px; text-align:center; color:var(--muted)}
+
+    /* === Heart particles on click === */
+    .heart{position:fixed; width:16px; height:16px; pointer-events:none; transform: translate(-50%, -50%);}
+    .heart::before{content:"❤"; font-size:18px; color: var(--primary); filter: drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+    @keyframes rise{from{transform:translate(-50%,-50%) scale(.8); opacity:1} to{transform:translate(-50%, -120px) scale(1.8); opacity:0}}
+  </style>
+</head>
+<body>
+  <canvas id="sky"></canvas>
+
+  <nav class="topbar">
+    <div class="pill">
+      <strong class="brand">❤ Anniversary</strong>
+      <a href="#gallery">แกลเลอรี</a>
+      <a href="#timeline">ไทม์ไลน์</a>
+      <a href="#letter">จดหมายรัก</a>
+      <a href="#music">เพลงของเรา</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-card container">
+      <p class="script" id="tagline"></p>
+      <h1 class="title" id="names">💖Happy Anniversary💖</h1>
+      <p class="lead" id="since"></p>
+      <div class="countdown" id="countdown"></div>
+      <div class="cta">
+        <button class="btn" id="openLetter">เปิดจดหมายรัก 💌</button>
+        <button class="btn alt" id="toggleMusic">▷ เล่นเพลง</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="gallery">
+    <div class="container">
+      <h2>อัลบั้มความทรงจำ</h2>
+      <p class="lead">รวมภาพช่วงเวลาที่มีความหมายของเรา 💖</p>
+      <div class="grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="container">
+      <h2>ไทม์ไลน์ความรัก</h2>
+      <p class="lead">เรื่องราวของเรา ตั้งแต่เริ่มต้นจนถึงวันนี้</p>
+      <div class="timeline" id="tline"></div>
+    </div>
+  </section>
+
+  <section id="letter">
+    <div class="container">
+      <h2>จดหมายรัก</h2>
+      <p class="lead">จดหมายจากใจสำหรับเธอ 💌</p>
+      <div class="hero-card" style="text-align:left">
+        <p id="letterPreview"></p>
+        <button class="btn" id="openLetter2">อ่านฉบับเต็ม</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="music">
+    <div class="container">
+      <h2>เพลงของเรา</h2>
+      <p class="lead">กดปุ่มเพื่อเริ่ม/หยุดเพลง </p>
+      <audio id="player" preload="metadata"></audio>
+      <div style="margin-top:10px; opacity:.8">เพลง: <span id="songTitle"></span></div>
+    </div>
+  </section>
+
+  <footer>
+    สร้างด้วยความรัก • <span id="year"></span>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="paper">
+      <button class="close" id="closeModal">ปิด</button>
+      <h3>ถึงที่รักของฉัน 💖</h3>
+      <div id="letterFull"></div>
+    </div>
+  </div>
+
+  <script>
+    // ================== CONFIG ==================
+    const CONFIG = {
+      names: 'ตันตัน ❤ พิวพิว',
+      tagline: 'ขอบคุณที่เข้ามาเป็นส่วนหนึ่งของชีวิตกันและกัน',
+      anniversaryDate: '2025-03-31', // YYYY-MM-DD
+      gallery: [
+        {src:'img/106500.jpg', cap:'เดทแรกของเรา 9.เม.ย.'},
+        {src:'img/pew.jpg', cap:'ยิ้มที่ทำให้ใจเต้น'},
+        {src:'img//LINE_ALBUM_2682025_250826_4.jpg', cap:'มาเดทกันที่หัวพญานาค'},
+        {src:'img/LINE_ALBUM_03062025_250827_1.jpg', cap:'มัชฉะแก้วโปรด'},
+        {src:'img/LINE_ALBUM_26072025_250726_30.jpg', cap:'วันอากาศร้อนที่แสนโรแมนติก'},
+        {src:'img/106503.jpg', cap:'แสงเพียงดวงเดียวที่ผมรักตลอดไป'},
+      ],
+      timeline: [
+        {date:'31 มี.ค. 2025', title:'ได้igพิวพิวครั้งเเรก', text:'ตอนนั้นเขินมากไม่กล้าพูดออกไปเเต่โชคดีมากที่พิวพิวขอไอจีก่อนอุอิ><', img:'img/106504.jpg'},
+        {date:'12 เม.ย. 2025', title:'ของขวัญชิ้นเเรกที่ให้', text:'เวย์โปรตีนก้นพิวพิวจะได้เด้งๆ><', img:'img/image.png'},
+        {date:'31 ส.ค. 2025', title:'จนตอนนี้เราได้อยู่ด้วยกันมา5เดือนเเย้ว', text:'ตั้งเเต่วันเเรกจนถึงวันนี้ไม่มีวันไหนเลยที่รักพิวพิวน้อยลงมีเเต่มากขึ้นทุกวันๆ', img:'img/LINE_ALBUM_2682025_250826_9.jpg'},
+      ],
+      letter: `
+        ตั้งแต่วันเเรกที่เราได้พบกัน ชีวิตของเค้าก็ดีขึ้นมาเรื่อยๆเเละเค้ามีความสุขมากที่ได้มีที่รักเข้ามาให้ชีวิต
+        ขอบคุณวันนั้นที่ทำให้เราได้เจอกัน ขอบคุณที่อยู่เคียงข้างในทุกช่วงเวลา
+        เค้าสัญญาว่าจะดูแลหัวใจของพิวพิวให้ดีที่สุด 
+        และจะจับมือพิวพิวผ่านทุกสิ่งทุกอย่างในชีวิตจนกว่าเค้าจะหมดลมหายใจ
+        สุขสันต์วันครบรอบนะคะว่าที่ภรรยาของเค้า เค้ารักพิวพิวมราสุดในโลกกกกเยยย ❤
+      `,
+      song: {src:'img/love.mp3', title:'YOUNGOHM - เจิดจรัส'}
+    };
+    // ============================================
+
+    // Utility: format number
+    const pad = n => String(n).padStart(2, '0');
+
+    // Setup hero
+    const namesEl = document.getElementById('names');
+    const sinceEl = document.getElementById('since');
+    const taglineEl = document.getElementById('tagline');
+    namesEl.textContent = `Happy Anniversary, ${CONFIG.names}!`;
+    taglineEl.textContent = CONFIG.tagline;
+
+    // Since text
+    const start = new Date(CONFIG.anniversaryDate + 'T00:00:00');
+    const today = new Date();
+    const diffDays = Math.floor((today - start) / (1000*60*60*24));
+    sinceEl.textContent = `เราอยู่ด้วยกันมาแล้ว ${diffDays.toLocaleString()} วัน`;
+
+    // Countdown to next anniversary
+    function nextAnniversary(base){
+      const now = new Date();
+      let y = now.getFullYear();
+      const month = base.getMonth();
+      const date = base.getDate();
+      let target = new Date(y, month, date);
+      if (target < now) target = new Date(y+1, month, date);
+      return target;
+    }
+    const countdownEl = document.getElementById('countdown');
+    function renderCountdown(){
+      const target = nextAnniversary(start);
+      const t = target - new Date();
+      const d = Math.floor(t/86400000);
+      const h = Math.floor((t%86400000)/3600000);
+      const m = Math.floor((t%3600000)/60000);
+      const s = Math.floor((t%60000)/1000);
+      countdownEl.innerHTML = `
+        <div class="cd"><b>${pad(d)}</b><small>วัน</small></div>
+        <div class="cd"><b>${pad(h)}</b><small>ชั่วโมง</small></div>
+        <div class="cd"><b>${pad(m)}</b><small>นาที</small></div>
+        <div class="cd"><b>${pad(s)}</b><small>วินาที</small></div>
+      `;
+    }
+    renderCountdown(); setInterval(renderCountdown, 1000);
+
+    // Gallery
+    const grid = document.getElementById('galleryGrid');
+    CONFIG.gallery.forEach(g =>{
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `<img src="${g.src}" alt=""/><div class="cap">${g.cap||''}</div>`;
+      grid.appendChild(card);
+    });
+
+    // Timeline
+    const tline = document.getElementById('tline');
+    CONFIG.timeline.forEach((t, i)=>{
+      const row = document.createElement('div');
+      row.className = 't-item';
+      const left = (i%2===0)? 'text' : 'image';
+      row.innerHTML = `
+        <div class="t-card">
+          <div class="t-date">${t.date}</div>
+          <h3 style="margin:6px 0 6px">${t.title}</h3>
+          <p style="color:var(--muted)">${t.text}</p>
+        </div>
+        <img class="t-img" src="${t.img}" alt="">
+      `;
+      if (left==='image') row.style.gridTemplateColumns = '1fr 1fr';
+      tline.appendChild(row);
+    });
+
+    // Letter
+    const letterPreview = document.getElementById('letterPreview');
+    const letterFull = document.getElementById('letterFull');
+    const modal = document.getElementById('modal');
+    const openLetter = ()=> modal.classList.add('open');
+    document.getElementById('openLetter').onclick = openLetter;
+    document.getElementById('openLetter2').onclick = openLetter;
+    document.getElementById('closeModal').onclick = ()=> modal.classList.remove('open');
+    letterPreview.textContent = CONFIG.letter.trim().split('\n').slice(0,2).join(' ')+ ' ...';
+    letterFull.innerHTML = '<p>'+ CONFIG.letter.trim().split('\n').map(l=>l.trim()).filter(Boolean).join('</p><p>') +'</p>';
+
+    // Music
+    const player = document.getElementById('player');
+    const songTitle = document.getElementById('songTitle');
+    const toggleBtn = document.getElementById('toggleMusic');
+    player.src = CONFIG.song.src; songTitle.textContent = CONFIG.song.title;
+    let playing = false;
+    toggleBtn.addEventListener('click', async ()=>{
+      try{
+        if(!playing){ await player.play(); toggleBtn.textContent='❚❚ หยุดเพลง'; playing = true; }
+        else{ player.pause(); toggleBtn.textContent='▷ เล่นเพลง'; playing = false; }
+      }catch(e){ alert('เบราว์เซอร์บล็อกการเล่นอัตโนมัติ ให้กดเล่นอีกครั้งค่ะ/ครับ'); }
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ======== Sky: twinkles + shooting stars (Canvas-free DOM, lightweight) ========
+    const sky = document.getElementById('sky');
+    const ctxW = () => window.innerWidth; const ctxH = () => window.innerHeight;
+
+    function addTwinkles(n=120){
+      for(let i=0;i<n;i++){
+        const s = document.createElement('div');
+        s.className='twinkle';
+        const x = Math.random()*ctxW(); const y = Math.random()*ctxH();
+        s.style.left = x+'px'; s.style.top = y+'px';
+        s.style.animationDuration = (1.6 + Math.random()*2.5)+'s';
+        s.style.opacity = (0.2 + Math.random()*0.8);
+        document.body.appendChild(s);
+      }
+    }
+    function shoot(){
+      const st = document.createElement('div');
+      st.className='shooting-star';
+      const x = Math.random()*ctxW()*0.7; const y = Math.random()*ctxH()*0.6;
+      st.style.setProperty('--x', x+'px'); st.style.setProperty('--y', y+'px');
+      st.style.left = x+'px'; st.style.top = y+'px';
+      st.style.animation = `fall ${1.2+Math.random()*0.9}s ease-out forwards`;
+      document.body.appendChild(st);
+      setTimeout(()=> st.remove(), 2400);
+    }
+    addTwinkles(140);
+    setInterval(()=>{ if(Math.random() < 0.6) shoot(); }, 900);
+
+    // ======== Heart particles on click ========
+    window.addEventListener('click', (e)=>{
+      for(let i=0;i<3;i++) heartAt(e.clientX+Math.random()*24-12, e.clientY+Math.random()*24-12);
+    });
+    function heartAt(x,y){
+      const h = document.createElement('div'); h.className='heart'; h.style.left=x+'px'; h.style.top=y+'px';
+      const dur = 1200 + Math.random()*600; h.style.animation = `rise ${dur}ms ease-out forwards`;
+      document.body.appendChild(h); setTimeout(()=>h.remove(), dur);
+    }
+
+    // ======== Smooth anchor scroll ========
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href').slice(1); const el = document.getElementById(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+
+  </script>
+</body>
+</html>
